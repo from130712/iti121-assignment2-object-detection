@@ -2,10 +2,20 @@
 
 All notable milestones, decision points, and choices for **ITI121 Assignment 2 (Custom Object Detection: `eyeglasses` & `wristwatch`)**.
 
-## [Unreleased]
-- Complete manual bounding-box annotation in Roboflow (`165` positives + `10` Null negatives) and generate `70/20/10` YOLOv8 split.
-- Execute Baseline + 3 controlled training runs in Colab with W&B logging.
-- Export best model to OpenVINO, push to `ITI121-26S2`, verify local Gradio demo, and finalize 5-page PDF report.
+## [v0.4.0] - 2026-12-08
+### Added & Verified
+- Completed manual bounding-box annotation in Roboflow (`165` positives + `10` Null negatives = `175` images) and generated `70/20/10` YOLOv8 split (`123` train / `35` val / `17` test) at [ITI121-eyeglasses-wristwatch](https://universe.roboflow.com/chees-workspace-ols5q/iti121-eyeglasses-wristwatch).
+- Executed Baseline + 3 controlled training runs in Colab with Weights & Biases (`ITI121-Assignment2-OD`):
+  - **Run 1 (`run1_baseline_yolo11n`)**: Test `mAP@0.5 = 0.4762`, `P = 0.6614`, `R = 0.4917`.
+  - **Run 2 (`run2_augmented_yolo11n`)**: Heavy Mosaic/HSV/perspective augmentation; Test `mAP@0.5 = 0.3836`, `P = 0.4613`, `R = 0.5000`.
+  - **Run 3 (`run3_tuned_lr_yolo11n`, Selected)**: `60` epochs, `cos_lr=True`, `patience=15`; Test `mAP@0.5 = 0.5308`, `P = 0.7418`, `R = 0.4522`.
+  - **Run 4 (`run4_yolo11s_tuned`, Fixed)**: `yolo11s.pt`, `80` epochs, `AdamW`, `lr0=0.001`; Test `mAP@0.5 = 0.506`, `P = 0.578`, `R = 0.525`.
+- Exported Run 3 (`yolo11n`) to OpenVINO IR (`10.3 MB`), achieving `1.37x` CPU speedup (`250.5 ms` PyTorch vs. `182.2 ms` OpenVINO) and `~8.39 FPS` on the `1,930`-frame unseen test video (`10.6 MB` MP4).
+- Deployed Run 3 OpenVINO model to Hugging Face ([ITI121-26S2/7408154K](https://huggingface.co/ITI121-26S2/7408154K)) and verified local Gradio demo (`app.py`) with clean bounding boxes and confidence scores.
+- Cleaned `ITI121_Assignment2_Object_Detection.ipynb` (removed superseded Run 4 export cells and stripped exposed HF token).
+
+### Decisions Made
+- **Selected Run 3 (`yolo11n`) over Run 4 (`yolo11s`)**: Run 3 achieved the highest held-out Test `mAP@0.5` (`0.5308`), highest Precision (`0.7418`), zero false positives on unseen `test_image.jpg`, and `~2.4x` faster CPU video inference (`~8.39 FPS` vs. `~3.52 FPS`).
 
 ## [v0.3.0] - 2026-12-08
 ### Progress
