@@ -1,0 +1,33 @@
+# Datasets & raw media (stored in Roboflow & Google Drive)
+cherry_picked_output/
+*.v1i.yolov8/
+**/train/
+**/valid/
+**/test/
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.zip
+!assets/
+
+# Model weights & exports (stored on Hugging Face ITI121-26S2)
+*.pt
+*.onnx
+*_openvino_model/
+runs/
+wandb/
+
+# Secrets & environment
+.env
+.env.*
+*.key
+hf_token.txt
+wandb_key.txt
+
+# Python & notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
